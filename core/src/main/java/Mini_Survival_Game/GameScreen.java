@@ -23,6 +23,9 @@ public class GameScreen extends ScreenAdapter {
             accumulator -= step;
         }
 
+        Renderer.alpha = accumulator / step;
+        Renderer.render();
+
         Renderer.render();
     }
 

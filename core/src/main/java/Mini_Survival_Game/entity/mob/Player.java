@@ -6,20 +6,28 @@ import com.badlogic.gdx.Input;
 
 public class Player implements Tickable {
     private float x, y;
+    private float prevX, prevY;
     private float moveSpeed = 2f;
 
 
     public float getX() { return x; }
     public float getY() { return y; }
-
+    public float getPrevX() { return prevX; }
+    public float getPrevY() { return prevY; }
 
     public Player(float startX, float startY) {
         this.x = startX;
         this.y = startY;
+        this.prevX = startX;
+        this.prevY = startY;
     }
 
     @Override
     public void tick() {
+        prevX = x;
+        prevY = y;
+
+
         float dx = 0;
         float dy = 0;
 

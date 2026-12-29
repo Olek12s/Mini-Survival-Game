@@ -7,6 +7,7 @@ import com.badlogic.gdx.utils.ScreenUtils;
 
 public class Renderer {
     private static Texture pixel;
+    public static float alpha = 0f;
 
     public static Texture getPixel() {
         if (pixel == null) {
@@ -35,11 +36,14 @@ public class Renderer {
 
     private static void renderPlayer() {
         float size = 16f;
+        float renderX = GameManager.player.getPrevX() + (GameManager.player.getX() - GameManager.player.getPrevX()) * alpha;
+        float renderY = GameManager.player.getPrevY() + (GameManager.player.getY() - GameManager.player.getPrevY()) * alpha;
+
         GameManager.batch.setColor(Color.GREEN);
         GameManager.batch.draw(
                 getPixel(),
-                GameManager.player.getX() - size / 2f,
-                GameManager.player.getY() - size / 2f,
+                renderX - size / 2f,
+                renderY - size / 2f,
                 size,
                 size
         );
