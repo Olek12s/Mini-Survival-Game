@@ -1,19 +1,25 @@
 package Mini_Survival_Game;
 
+import Mini_Survival_Game.entity.mob.Player;
+import Mini_Survival_Game.utilities.FontManager;
 import com.badlogic.gdx.Game;
-import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.utils.viewport.FitViewport;
 
 public class GameManager extends Game {
-    public SpriteBatch batch;
-    public BitmapFont font;
-    public FitViewport viewport;
+    public static SpriteBatch batch;
+    public static OrthographicCamera camera;
+    public static Player player;
 
+    public static boolean paused = false;
 
     @Override
     public void create() {
+        batch = new SpriteBatch();
+        camera = new OrthographicCamera();
+        player = new Player(0, 0);
 
+        setScreen(new GameScreen());
     }
 
     @Override
@@ -22,13 +28,15 @@ public class GameManager extends Game {
     }
 
     @Override
-    public void resize(int x, int y) {
-        super.resize(x, y);
+    public void resize(int width, int height) {
+        super.resize(width, height);
     }
 
     @Override
     public void dispose() {
-        batch.dispose();
-        font.dispose();
+        super.dispose();
+        if (batch != null) batch.dispose();
+        FontManager.dispose();
+        Renderer.dispose();
     }
 }
