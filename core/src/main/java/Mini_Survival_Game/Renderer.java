@@ -7,6 +7,9 @@ import com.badlogic.gdx.utils.ScreenUtils;
 
 public class Renderer {
     private static Texture pixel;
+    private static final float MOB_SIZE = 16f;
+
+    // Interpolation factor [0.0, 1.0] representing progress between the previous and next logic tick
     public static float alpha = 0f;
 
     public static Texture getPixel() {
@@ -35,17 +38,18 @@ public class Renderer {
     }
 
     private static void renderPlayer() {
-        float size = 16f;
+
+        // Linearly interpolate (lerp) between previous and current tick positions for smooth rendering
         float renderX = GameManager.player.getPrevX() + (GameManager.player.getX() - GameManager.player.getPrevX()) * alpha;
         float renderY = GameManager.player.getPrevY() + (GameManager.player.getY() - GameManager.player.getPrevY()) * alpha;
 
         GameManager.batch.setColor(Color.GREEN);
         GameManager.batch.draw(
                 getPixel(),
-                renderX - size / 2f,
-                renderY - size / 2f,
-                size,
-                size
+                renderX - MOB_SIZE / 2f,
+                renderY - MOB_SIZE / 2f,
+                MOB_SIZE,
+                MOB_SIZE
         );
         GameManager.batch.setColor(Color.WHITE);
     }
