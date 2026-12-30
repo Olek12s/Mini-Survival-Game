@@ -3,6 +3,8 @@ package Mini_Survival_Game;
 import Mini_Survival_Game.entity.mob.Player;
 import Mini_Survival_Game.utilities.FontManager;
 import com.badlogic.gdx.Game;
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
@@ -20,6 +22,7 @@ public class GameManager extends Game {
         player = new Player(0, 0);
 
         setScreen(new GameScreen());
+        Gdx.input.setInputProcessor(new InputHandler());
     }
 
     @Override
