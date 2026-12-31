@@ -8,12 +8,11 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.utils.ScreenUtils;
 
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 public class Renderer {
@@ -26,19 +25,21 @@ public class Renderer {
     public static float alpha = 0f;
 
     private static Texture pixel;
+    private static TextureAtlas atlas;
     private static final Map<Integer, TextureRegion> tileTextures = new HashMap<>();
-    private static final List<Texture> loadedTextures = new ArrayList<>();
 
-    // Initializes renderer's textures into atl
+    // Initializes renderer's textures into atlas
     public static void init() {
-        loadTileTexture(0, "tiles/grass.png");
+        atlas = new TextureAtlas(Gdx.files.internal("textures.atlas"));
+        loadTileTexture(0, "tiles/grass");
     }
 
-    private static void loadTileTexture(int tileId, String path) {
-        Texture texture = new Texture(Gdx.files.internal(path));
-        if (texture != null) loadedTextures.add(texture);
-        else throw new NullPointerException("Loaded texture failed.");
-        tileTextures.put(tileId, new TextureRegion(texture));
+    private static void loadTileTexture(int tileId, String regionName) {
+        TextureRegion region = atlas.findRegion(regionName);
+        if (region == null) {
+            throw new IllegalArgumentException("Region not found in atlas: " + regionName);
+        }
+        tileTextures.put(tileId, region);
     }
 
 
@@ -120,5 +121,10 @@ public class Renderer {
             pixel.dispose();
             pixel = null;
         }
+        if (atlas != null) {
+            atlas.dispose();
+            atlas = null;
+        }
+        tileTextures.clear();
     }
 }
