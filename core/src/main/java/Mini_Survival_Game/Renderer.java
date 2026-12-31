@@ -10,6 +10,7 @@ import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.utils.GdxRuntimeException;
 import com.badlogic.gdx.utils.ScreenUtils;
 
 import java.util.HashMap;
@@ -25,19 +26,53 @@ public class Renderer {
     public static float alpha = 0f;
 
     private static Texture pixel;
+    private static Texture missingTexture;
+    private static TextureRegion missingRegion;
     private static TextureAtlas atlas;
     private static final Map<Integer, TextureRegion> tileTextures = new HashMap<>();
 
-    // Initializes renderer's textures into atlas
+
+    // Initializes renderer's textures from atlas
     public static void init() {
-        atlas = new TextureAtlas(Gdx.files.internal("textures.atlas"));
+        createDefaultTexture();
+        tileTextures.clear();
+
+        try {
+            atlas = new TextureAtlas(Gdx.files.internal("textures.atlas"));
+        } catch (GdxRuntimeException e) {
+            Gdx.app.error("Renderer", "Atlas not found or failed to load: textures.atlas (using default texture)");
+        }
+
         loadTileTexture(0, "tiles/grass");
+
+        Gdx.app.log("Renderer", "Loaded " + tileTextures.size() + " out of " + Tiles.tilesMap.size() + " tile textures.");
+    }
+
+    private static void createDefaultTexture() {
+        Pixmap pixmap = new Pixmap(2, 2, Pixmap.Format.RGBA8888);
+
+        pixmap.setColor(Color.MAGENTA);
+        pixmap.drawPixel(0, 0);
+        pixmap.drawPixel(1, 1);
+
+        pixmap.setColor(Color.BLACK);
+        pixmap.drawPixel(1, 0);
+        pixmap.drawPixel(0, 1);
+
+        missingTexture = new Texture(pixmap);
+        missingTexture.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
+        missingRegion = new TextureRegion(missingTexture);
+
+        pixmap.dispose();
     }
 
     private static void loadTileTexture(int tileId, String regionName) {
+        if (atlas == null) return;
+
         TextureRegion region = atlas.findRegion(regionName);
         if (region == null) {
-            throw new IllegalArgumentException("Region not found in atlas: " + regionName);
+            Gdx.app.error("Renderer", "Region not found in atlas: " + regionName);
+            return;
         }
         tileTextures.put(tileId, region);
     }
@@ -75,8 +110,7 @@ public class Renderer {
     }
 
     private static void renderTile(Tile tile, int tileX, int tileY) {
-        TextureRegion region = tileTextures.get(tile.id);
-        if (region == null) return;
+        TextureRegion region = tileTextures.getOrDefault(tile.id, missingRegion);
 
         float worldX = tileX * TILE_SIZE;
         float worldY = tileY * TILE_SIZE;
@@ -120,6 +154,11 @@ public class Renderer {
         if (pixel != null) {
             pixel.dispose();
             pixel = null;
+        }
+        if (missingTexture != null) {
+            missingTexture.dispose();
+            missingTexture = null;
+            missingRegion = null;
         }
         if (atlas != null) {
             atlas.dispose();

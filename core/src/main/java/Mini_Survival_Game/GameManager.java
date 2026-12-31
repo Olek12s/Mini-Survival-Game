@@ -21,9 +21,9 @@ public class GameManager extends Game {
         camera = new OrthographicCamera();
         player = new Player(0, 0);
 
+        Renderer.init();
         setScreen(new GameScreen());
-        Gdx.input.setInputProcessor(new InputHandler());
-    }
+        Gdx.input.setInputProcessor(new InputHandler());}
 
     @Override
     public void render() {
