@@ -31,11 +31,13 @@ public class Renderer {
     private static TextureAtlas atlas;
     private static final Map<Integer, TextureRegion> tileTextures = new HashMap<>();
 
+    private static int loadedCount = 0; // how many textures successfully loaded during initialization
 
     // Initializes renderer's textures from atlas
     public static void init() {
         createDefaultTexture();
         tileTextures.clear();
+        loadedCount = 0;
 
         try {
             atlas = new TextureAtlas(Gdx.files.internal("textures.atlas"));
@@ -45,7 +47,7 @@ public class Renderer {
 
         loadTileTexture(0, "tiles/grass");
 
-        Gdx.app.log("Renderer", "Loaded " + tileTextures.size() + " out of " + Tiles.tilesMap.size() + " tile textures.");
+        Gdx.app.log("Renderer", "Loaded " + loadedCount + " out of " + Tiles.tilesMap.size() + " tile textures.");
     }
 
     private static void createDefaultTexture() {
@@ -75,6 +77,7 @@ public class Renderer {
             return;
         }
         tileTextures.put(tileId, region);
+        loadedCount++;
     }
 
 
@@ -165,5 +168,6 @@ public class Renderer {
             atlas = null;
         }
         tileTextures.clear();
+        loadedCount = 0;
     }
 }
