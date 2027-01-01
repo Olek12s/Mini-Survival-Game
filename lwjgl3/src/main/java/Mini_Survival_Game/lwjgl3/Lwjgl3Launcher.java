@@ -3,6 +3,8 @@ package Mini_Survival_Game.lwjgl3;
 import Mini_Survival_Game.GameManager;
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application;
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.tools.texturepacker.TexturePacker;
 import org.lwjgl.glfw.GLFW;
 
 /** Launches the desktop (LWJGL3) application. */
@@ -12,7 +14,19 @@ public class Lwjgl3Launcher {
 
         GLFW.glfwInitHint(GLFW.GLFW_PLATFORM, GLFW.GLFW_PLATFORM_X11);
 
+        packTextures();
         createApplication();
+    }
+
+    private static void packTextures() {
+        TexturePacker.Settings settings = new TexturePacker.Settings();
+        settings.filterMin = Texture.TextureFilter.Nearest;
+        settings.filterMag = Texture.TextureFilter.Nearest;
+        settings.duplicatePadding = true;
+        settings.paddingX = 2;
+        settings.paddingY = 2;
+
+        TexturePacker.process(settings, "assets/txt", "assets", "textures");
     }
 
     private static Lwjgl3Application createApplication() {
