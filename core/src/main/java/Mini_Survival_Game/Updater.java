@@ -15,7 +15,6 @@ public class Updater {
         tickCount++;
         gameTime++;
 
-
         // player update, very important
         if (GameManager.player != null) {
             GameManager.player.tick();

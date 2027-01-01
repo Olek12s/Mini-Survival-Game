@@ -141,8 +141,8 @@ public class Renderer {
         float playerRenderX = GameManager.player.getPrevX() + (GameManager.player.getX() - GameManager.player.getPrevX()) * alpha;
         float playerRenderY = GameManager.player.getPrevY() + (GameManager.player.getY() - GameManager.player.getPrevY()) * alpha;
 
-        // GameManager.camera.position.set(playerRenderX, playerRenderY, 0);
-        // GameManager.camera.update();
+        GameManager.camera.position.set(playerRenderX, playerRenderY, 0);
+        GameManager.camera.update();
 
         GameManager.batch.setProjectionMatrix(GameManager.camera.combined);
         GameManager.batch.begin();

@@ -3,7 +3,7 @@ package Mini_Survival_Game.entity.mob;
 public abstract class Mob {
     protected float x, y;
     protected float prevX, prevY;
-    protected float moveSpeed = 1f;
+    protected float moveSpeed = 3f;
 
     public float getX() { return x; }
     public float getY() { return y; }

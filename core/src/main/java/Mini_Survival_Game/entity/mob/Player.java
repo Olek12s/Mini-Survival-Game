@@ -17,10 +17,6 @@ public class Player extends Mob implements Tickable {
         // player movement
         float dx = 0; float dy = 0;
 
-        if (dx != 0 || dy != 0) {
-            System.out.println("TICK dx=" + dx + " dy=" + dy + " | x=" + x + " y=" + y);
-        }
-
         if (InputHandler.up || InputHandler.W) dy += 1;
         if (InputHandler.down || InputHandler.S) dy -= 1;
         if (InputHandler.left || InputHandler.A) dx -= 1;
