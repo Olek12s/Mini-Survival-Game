@@ -46,6 +46,8 @@ public class Renderer {
         }
 
         loadTileTexture(0, "tiles/grass");
+        loadTileTexture(1, "tiles/sand");
+        loadTileTexture(2, "tiles/cobblestone");
 
         Gdx.app.log("Renderer", "Loaded " + loadedCount + " out of " + Tiles.tilesMap.size() + " tile textures.");
     }
