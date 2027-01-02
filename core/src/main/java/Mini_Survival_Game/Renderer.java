@@ -92,7 +92,7 @@ public class Renderer {
         return pixel;
     }
 
-    private static void renderChunks() {
+    private static void renderLoadedVisibleChunks() {
         for (Chunk chunk : ChunkManager.getLoadedChunks()) {
             renderChunk(chunk);
         }
@@ -147,7 +147,7 @@ public class Renderer {
         GameManager.batch.setProjectionMatrix(GameManager.camera.combined);
         GameManager.batch.begin();
 
-        renderChunks();
+        renderLoadedVisibleChunks();
         renderPlayer(playerRenderX, playerRenderY);
 
         GameManager.batch.end();
